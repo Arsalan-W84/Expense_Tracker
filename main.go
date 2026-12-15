@@ -41,7 +41,7 @@ var (
 // IsValidCategory reports whether c is one of the four known categories.
 func IsValidCategory(c Category) bool {
 	// TODO
-	if c == "food" || c == "transport" || c== "entertainment" || c== "bills"  {
+	if c == Food || c == Entertainment || c== Transport || c== Bills  {
 		return true
 	}
 	return false
@@ -56,15 +56,15 @@ func NewExpense(id int, description string, amount float64, category Category) (
 		return Expense{}, ErrInvalidAmount
 	} else if !IsValidCategory(category) {
 		return Expense{}, ErrInvalidCategory
-	}else {
-		valid_expense  := Expense{
-			id,
-			description,
-			amount,
-			category,
-		}
-		return valid_expense,nil
 	}
+	valid_expense  := Expense{
+			ID : id,
+			Description:  description,
+			Amount:  amount,
+			Category: category,
+	}
+	
+	return valid_expense,nil
 }
 
 // Classify labels an amount as "small", "medium" or "large".
@@ -72,7 +72,7 @@ func Classify(amount float64) string {
 	// TODO
 	if(amount < 20.0 ){
 		return "small"
-	}else if amount >= 20.0 &&  amount < 100.0 {
+	}else if amount < 100.0 {
 		return "medium"
 	}else {
 		return  "large"
